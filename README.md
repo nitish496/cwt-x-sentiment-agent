@@ -2,9 +2,15 @@
 
 Python research pipeline for the CrowdWisdomTrading internship assessment. The confirmed working setup is BTC-USD daily bars. `plot.md` records assignment requirements, decisions, and limits; `WORK_LOG.md` records verified progress.
 
-## Current status
+## Research flow
 
-The project includes a local ingestion, feature, forecast, and reporting workflow. A limited Apify token is stored only in ignored local `.env`; an Actor ID/configuration and Tavily/Exa API keys are not configured. The user reports completing free-tier account signup for Tavily and Exa; account signup does not confirm a usable API key. No approved historical X export is available. The code supports an offline data path; synthetic fixture output is never empirical model performance. A clean editable install from the package index succeeded in Python 3.12; the suite currently contains 26 tests and Ruff checks are available.
+| Input | Method | Output |
+| --- | --- | --- |
+| BTC-USD daily candles and a permitted historical text export | Aggregate sentiment, align timestamps, and evaluate on expanding chronological folds. | Per-horizon forecasts, metrics, and a report that records the source data. |
+
+This repository supports local and synthetic inputs. Synthetic runs exercise the pipeline. They cannot establish real-world predictive performance. Live provider access and usable historical X coverage remain unverified.
+
+[Data contracts](docs/data-contracts.md) · [Verification plan](docs/test-plan.md) · [Work log](WORK_LOG.md)
 
 ## Setup
 
@@ -17,7 +23,7 @@ python -m pip install -e '.[dev]'
 cp .env.example .env
 ```
 
-Keep `.env` local. Do not put tokens in Git, reports, screenshots, or assignment email. The assignment asks to email tokens; use dedicated revocable keys and an approved secure method if that request must be satisfied.
+Keep `.env` local. Use dedicated revocable credentials for approved provider access.
 
 ## Commands
 
